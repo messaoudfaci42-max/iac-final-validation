@@ -1,0 +1,24 @@
+# Ignorer le dossier de travail de Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup
+# Définition du provider Azure
+terraform {
+  required_providers {
+    azurerm = {
+      source = "hashicorp/azurerm"
+      version = "~> 3.0"
+    }
+  }
+}
+
+# Configuration du provider Azure
+provider "azurerm" {
+  features {}
+}
+
+# Ressource : Création d'un groupe de ressources Azure
+resource "azurerm_resource_group" "rg_devops" {
+  name     = "rg-projet-devops-ia"
+  location = "West Europe"
+}
